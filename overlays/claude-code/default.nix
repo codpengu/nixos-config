@@ -11,13 +11,13 @@
   socat,
 }:
 let
-  version = "2.1.325";
+  version = "2.1.330";
 
   # The native binary is shipped as a separate optional npm package per platform.
   # postinstall (install.cjs) normally copies it to bin/claude.exe — we do it manually.
   nativeBin = fetchzip {
     url = "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-${version}.tgz";
-    hash = "sha256-q1YiT9lTbBLkBu9NoWETXkj7CdNHst7lJGzDgY8PC3Q=";
+    hash = "sha256-1YqoO6AhDXXzD/r+z9AIdGbJyJsGksW8A5Bi9PLybM4=";
   };
 in
 buildNpmPackage {
@@ -26,12 +26,12 @@ buildNpmPackage {
 
   src = fetchzip {
     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
-    hash = "sha256-evL5Kesz01oySyHVmS53/OV242jZ4+wM/s/KV3tQriw=";
+    hash = "sha256-HGxAnxOSzgdBJCF9WYaf9rBiPdh81ivKHh/p0n0+O+s=";
   };
 
   nativeBuildInputs = [ patchelf ];
 
-  npmDepsHash = "sha256-DKjtUMd/Peh9kquCEUzwHQKGWXRa05mA4/m+U7nHmi4=";
+  npmDepsHash = "sha256-KsbJKfdkXfuIzhcF3wMwevrdSCbfjL7aAFo2ee61azs=";
 
   strictDeps = true;
 
