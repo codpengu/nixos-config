@@ -17,24 +17,24 @@
   wayland,
 }:
 let
-  version = "262.7569.0";
+  version = "271.2085.0";
   platform =
     {
       x86_64-linux = {
         artifact = "kotlin-server-${version}.tar.gz";
-        hash = "sha256-MzyyEhXizgSBcle71caTy71KmRIawQCBRgHtwfktJXA=";
+        hash = "sha256-45jnmQJ/QXSeoz+qV0cDB9E9QPkQlhhYx+MK29d4rgg=";
       };
       aarch64-linux = {
         artifact = "kotlin-server-${version}-aarch64.tar.gz";
-        hash = "sha256-+XRDRZfc1BoOfpw5c7HtmZ/FIVD7BeclgqrN49Hnn38=";
+        hash = "sha256-h3ruYSoX2rSBREZigqZBTsWKtCihC5fH4T7dm2s9yW4=";
       };
       x86_64-darwin = {
         artifact = "kotlin-server-${version}.sit";
-        hash = "sha256-D9wPDTRadZ5qwVIiF2edjBdfgYLqtRcFuyZ8qSauJOU=";
+        hash = "sha256-aEV6sYJTMePqyFGRt8MnN8vYmThn9anFDf4BLFUJ6Pc=";
       };
       aarch64-darwin = {
         artifact = "kotlin-server-${version}-aarch64.sit";
-        hash = "sha256-4wdrZQDbjx1A4IeoAiPsuzoUz0/SIh4DHEJKlMYJRiA=";
+        hash = "sha256-LSI4j1i+b036eo8YweIxhxFk3KzBbkB1WQKdcjKBa0o=";
       };
     }
     .${stdenv.hostPlatform.system}
@@ -46,7 +46,7 @@ stdenv.mkDerivation (
     inherit version;
 
     src = fetchurl {
-      url = "https://download-cdn.jetbrains.com/kotlin-lsp/${version}/${platform.artifact}";
+      url = "https://download.jetbrains.com/language-server/kotlin-server/${version}/${platform.artifact}";
       inherit (platform) hash;
     };
 

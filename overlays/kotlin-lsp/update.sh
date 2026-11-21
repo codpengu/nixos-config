@@ -30,9 +30,11 @@ label_to_system = {
     "Linux-arm64": "aarch64-linux",
 }
 
+url_base = r"https://download(?:-cdn)?\.jetbrains\.com/(?:language-server/kotlin-server|kotlin-lsp)/[^)\s\"']+"
+
 matches = re.findall(
-    r"\[Download for ([^\]]+)\]\((https://download-cdn\.jetbrains\.com/kotlin-lsp/[^)\s\"']+/kotlin-server-[^)\s\"']+\.(?:tar\.gz|sit))\)"
-    r".*?\[SHA-256 checksum\]\((https://download-cdn\.jetbrains\.com/kotlin-lsp/[^)\s\"']+\.sha256)\)",
+    rf"\[Download for ([^\]]+)\]\(({url_base}/kotlin-server-[^)\s\"']+\.(?:tar\.gz|sit))\)"
+    rf".*?\[SHA-256 checksum\]\(({url_base}\.sha256)\)",
     body,
 )
 
