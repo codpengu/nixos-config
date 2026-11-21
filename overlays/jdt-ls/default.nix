@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchurl,
-  jdk,
+  jdk25,
   lombok,
   bash,
 }:
@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
 
   buildInputs = [
     bash
-    jdk
+    jdk25
     lombok
   ];
 
@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
       launcher="$(ls $JARs_dir/org.eclipse.equinox.launcher_* | sort -V | tail -n1)"
       substituteInPlace $out/bin/jdt-ls \
         --subst-var-by shell ${bash}/bin/bash \
-        --subst-var-by jdk ${jdk}/bin/java \
+        --subst-var-by jdk ${jdk25}/bin/java \
         --subst-var-by lombok_jar ${lombok}/share/java/lombok.jar \
         --subst-var-by config_path $out/share/config \
         --subst-var launcher

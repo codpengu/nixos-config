@@ -26,7 +26,8 @@ hl.config({
 hl.config({
     input = {
         kb_layout = "pl",
-        follow_mouse = 4,
+        follow_mouse = 1,
+        mouse_refocus = false,
         touchpad = {
             natural_scroll = false,
         },

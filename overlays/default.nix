@@ -17,7 +17,6 @@ _self: super: {
   copilot-cli = super.callPackage ./copilot-cli { };
   antigravity = super.callPackage ./antigravity { };
   orion-browser = super.callPackage ./orion-browser { };
-  rtk = super.callPackage ./rtk { };
   ccusage = inputs.ccusage.packages.${super.stdenv.hostPlatform.system}.default;
   opencode = super.callPackage ./opencode { };
 

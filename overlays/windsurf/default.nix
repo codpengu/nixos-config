@@ -13,7 +13,7 @@
   inherit commandLineArgs;
   useVSCodeRipgrep = false;
 
-  version = "3.12.59";
+  version = "3.14.30833";
   vscodeVersion = "1.141.2";
   pname = "windsurf";
 
@@ -23,8 +23,8 @@
   shortName = "devin-desktop";
 
   src = fetchurl {
-    url = "https://windsurf-stable.codeiumdata.com/linux-x64/stable/0122b42e158c7ca62960222fb9725f087cd9544f/Devin-linux-x64-3.12.59.tar.gz";
-    sha256 = "sha256-CnRWCBjZWHw7V8PnvGc6vPQn+cw000r3I0n2Fh6VJRQ=";
+    url = "https://windsurf-stable.codeiumdata.com/linux-x64/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-linux-x64-3.14.30833.tar.gz";
+    sha256 = "sha256-c1+A+aeFHAQ7ehlZWjlqP5NSYpquOIsa9aqGgGSpPGo=";
     # sha256 = lib.fakeSha256;
   };
 
@@ -42,6 +42,21 @@
     postInstall = (oldAttrs.postInstall or "") + ''
       if [ -e "$out/lib/vscode/devin-desktop" ] && [ ! -e "$out/lib/vscode/windsurf" ]; then
         ln -s devin-desktop "$out/lib/vscode/windsurf"
+      fi
+    '';
+
+    # Nix ELF fixups break the bundled Devin CLI before it can start ACP.
+    preFixup = (oldAttrs.preFixup or "") + ''
+      devinCli="$out/lib/vscode/resources/app/extensions/windsurf/devin/bin/devin"
+      if [ -f "$devinCli" ]; then
+        mv "$devinCli" "$TMPDIR/devin-cli-original"
+      fi
+    '';
+
+    postPhases = (oldAttrs.postPhases or [ ]) ++ [ "restoreDevinCli" ];
+    restoreDevinCli = ''
+      if [ -f "$TMPDIR/devin-cli-original" ]; then
+        mv "$TMPDIR/devin-cli-original" "$devinCli"
       fi
     '';
   })
