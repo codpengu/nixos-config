@@ -8,7 +8,7 @@
   versionCheckHook,
 }:
 let
-  version = "0.171.0";
+  version = "0.177.4";
 
   # Map system to platform-specific npm package
   platformPkg =
@@ -16,7 +16,7 @@ let
       x86_64-linux = {
         platform = "linux-x64";
         arch = "x86_64-unknown-linux-musl";
-        hash = "sha256-Kj3xVpO6ix9MRBNUuFot4lce4QYy3+RgSpPiF0vgZYE=";
+        hash = "sha256-frc3tAMk1/SAFsfIsbr5B2GhoxwtO/dNO0F5RGIpF+I=";
       };
       aarch64-linux = {
         platform = "linux-arm64";
@@ -31,7 +31,7 @@ let
       aarch64-darwin = {
         platform = "darwin-arm64";
         arch = "aarch64-apple-darwin";
-        hash = "sha256-fK7jfQ9at+/OHsO6GYu8BYtMq/D352rf71Ih9F/I2rA=";
+        hash = "sha256-wiimO1LxvkBurrV5jm7qn9w/SJVV0vgOiVrMbjofhXA=";
       };
     }
     .${stdenv.hostPlatform.system}

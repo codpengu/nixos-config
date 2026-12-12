@@ -5,8 +5,9 @@ _self: super: {
   rofi-collection = super.callPackage ./rofi-collection { };
   npm-groovy-lint = super.callPackage ./npm-groovy-lint { };
   ghostty = inputs.ghostty.packages.${super.stdenv.hostPlatform.system}.default;
-  windsurf =
-    if super.stdenv.hostPlatform.isLinux then super.callPackage ./windsurf { } else super.devin-desktop;
+  windsurf = super.callPackage ./windsurf { };
+  devin-desktop =
+    if super.stdenv.hostPlatform.isDarwin then _self.windsurf else super.devin-desktop;
   cursor = super.callPackage ./cursor { };
   claude-code =
     if super.stdenv.hostPlatform.isLinux then

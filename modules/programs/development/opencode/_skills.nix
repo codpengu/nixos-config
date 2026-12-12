@@ -136,12 +136,12 @@ let
   };
 
   allSkills = pkgs.runCommand "opencode-skills" { } ''
-    mkdir -p $out/skill
+    mkdir -p $out/skills
 
     ${pkgs.lib.concatStringsSep "\n" (
       pkgs.lib.mapAttrsToList (name: skill: ''
-        mkdir -p $out/skill/${name}
-        cp -r ${skill}/* $out/skill/${name}/
+        mkdir -p $out/skills/${name}
+        cp -r ${skill}/* $out/skills/${name}/
       '') skills
     )}
   '';

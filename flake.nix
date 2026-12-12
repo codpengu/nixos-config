@@ -31,10 +31,7 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    ghostty-hm = {
-      url = "github:clo4/ghostty-hm-module";
-      inputs.pkgs.follows = "nixpkgs";
-    };
+    ghostty-hm.url = "github:clo4/ghostty-hm-module";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -64,7 +61,6 @@
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
 
     hyprland-contrib = {

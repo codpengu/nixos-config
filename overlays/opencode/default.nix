@@ -11,25 +11,25 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "1.19.6";
+  version = "2.5.1";
 
   platformPkg =
     {
       x86_64-linux = {
-        package = "opencode-linux-x64";
-        hash = "sha256-N497qCfGPmE5DjW5smM2xWsgK/5xpTHNELSI2ncTIf8=";
+        package = "cli-linux-x64";
+        hash = "sha512-U0NG5ofVscMnoZoDas9NUfZ+6dDc26Tm1yhBBpcR2LioteLzy4dyKjxYVFTFjS0UinqiKLn0iJfbDzG4XUONjg==";
       };
       aarch64-linux = {
-        package = "opencode-linux-arm64";
-        hash = "sha256-pZMcv0ei3dcrlm4uRrd1KQICb1TQiHNjN6Uk7hmCMuM=";
+        package = "cli-linux-arm64";
+        hash = "sha512-2CZ0V0Fd5be4B1K+eh9B8UISg+LxifXlwsiOMGCCgZswYeqVrPLu7XbXA0+WYk/sAAC6sydUer8YJxoEJJwMpA==";
       };
       x86_64-darwin = {
-        package = "opencode-darwin-x64";
-        hash = "sha256-4nijf+6J6svIMLEelibfR2qmbPGx5u4kJ9qNY5Fk3z4=";
+        package = "cli-darwin-x64";
+        hash = "sha512-bZXX3uIV/1FHUwdE4nyiqDvD8d5o7CqGIKylB3TU5SxFA4C0dC1BnqBEP+N3t37Fv9T9ttv/oFI+gEQI1rrLGg==";
       };
       aarch64-darwin = {
-        package = "opencode-darwin-arm64";
-        hash = "sha256-er+BJN+Ny0yNwIgR/caGrMS77WQXhp5f55gkIINrPNg=";
+        package = "cli-darwin-arm64";
+        hash = "sha512-MrYv7MmRl4WB5o2Vo/B4JrfRMR1pvb7ModuSb0uWBngZ8nS0ZxNKMsrTgKv/mcZEtIwAOXzNq6amQILneAsxVQ==";
       };
     }
     .${stdenv.hostPlatform.system}
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   inherit version;
 
   src = fetchurl {
-    url = "https://registry.npmjs.org/${platformPkg.package}/-/${platformPkg.package}-${finalAttrs.version}.tgz";
+    url = "https://registry.npmjs.org/@opencode/${platformPkg.package}/-/${platformPkg.package}-${finalAttrs.version}.tgz";
     hash = platformPkg.hash;
   };
 
@@ -98,8 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "AI coding agent built for the terminal";
     homepage = "https://opencode.ai";
-    downloadPage = "https://www.npmjs.com/package/opencode-ai";
-    changelog = "https://github.com/anomalyco/opencode/releases/tag/v${finalAttrs.version}";
+    downloadPage = "https://www.npmjs.com/package/@opencode/cli";
+    changelog = "https://opencode.ai/changelog/v${finalAttrs.version}";
     license = lib.licenses.mit;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = [

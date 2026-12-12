@@ -11,18 +11,6 @@ let
     paths = languages.packages ++ skills.packages;
   };
 
-  opencodeInitScript = pkgs.writeShellScript "opencode-init" ''
-    mkdir -p "$HOME/.local/cache/opencode/node_modules/@opencode-ai"
-    mkdir -p "$HOME/.config/opencode/node_modules/@opencode-ai"
-    if [ -d "$HOME/.config/opencode/node_modules/@opencode-ai/plugin" ]; then
-      if [ ! -L "$HOME/.local/cache/opencode/node_modules/@opencode-ai/plugin" ]; then
-        ln -sf "$HOME/.config/opencode/node_modules/@opencode-ai/plugin" \
-               "$HOME/.local/cache/opencode/node_modules/@opencode-ai/plugin"
-      fi
-    fi
-    exec ${opencode}/bin/opencode "$@"
-  '';
-
   opencodeWrapped =
     pkgs.runCommand "opencode-wrapped"
       {
@@ -30,12 +18,12 @@ let
       }
       ''
         mkdir -p $out/bin
-        makeWrapper ${opencodeInitScript} $out/bin/opencode \
+        makeWrapper ${opencode}/bin/opencode $out/bin/opencode \
           --prefix PATH : ${opencodeEnv}/bin \
           ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux "--set OPENCODE_LIBC ${pkgs.glibc}/lib/libc.so.6"}
       '';
 
-  configFile = "opencode/config.json";
+  configFile = "opencode/opencode.json";
 in
 {
   home.packages = [ opencodeWrapped ];
@@ -43,13 +31,14 @@ in
   xdg.configFile = {
     "${configFile}".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/config.json";
-      plugin = [
+      plugins = [
         # "oh-my-opencode@3.0.0-beta.9"
       ];
+      skills = [ "${skills.skillsSource}/skills" ];
+      update = "disable";
       formatter = languages.formatter;
       lsp = languages.lsp;
-      provider = providers.config;
-      enabled_providers = [ "github-copilot" ];
+      providers = providers.config;
     };
     "opencode/oh-my-opencode.json".text = builtins.toJSON {
       "$schema" =
@@ -114,6 +103,5 @@ in
         };
       };
     };
-    "opencode/skill".source = skills.skillsSource + "/skill";
   };
 }
