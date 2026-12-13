@@ -6,8 +6,8 @@ in
   home.packages =
     with pkgs;
     [
-      jetbrains.idea
-      jetbrains.datagrip
+      intellij-idea
+      datagrip
       gh
       git-ignore
       kotlin-lsp

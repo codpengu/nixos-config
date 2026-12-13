@@ -20,6 +20,7 @@ _self: super: {
   orion-browser = super.callPackage ./orion-browser { };
   ccusage = inputs.ccusage.packages.${super.stdenv.hostPlatform.system}.default;
   opencode = super.callPackage ./opencode { };
+  pi-coding-agent = super.callPackage ./pi-coding-agent { };
 
   # Temporary workaround: telegram-desktop 7.4.1 fails on darwin because
   # swift-stdlib-tool can't find Swift lib dirs in the nixpkgs swift layout
