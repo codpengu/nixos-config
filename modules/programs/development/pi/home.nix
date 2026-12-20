@@ -34,6 +34,29 @@ in
 {
   home.packages = [ pkgs.pi-coding-agent ];
 
+  home.file.".pi/agent/models.json".text = builtins.toJSON {
+    providers.lmstudio = {
+      baseUrl = "http://127.0.0.1:1234/v1";
+      api = "openai-completions";
+      apiKey = "lm-studio";
+      models = [
+        {
+          id = "ukisai_swift-qwen4-35b-a3b";
+          name = "Swift Qwen4 35B A3B (LM Studio)";
+          input = [ "text" ];
+          contextWindow = 8192;
+          maxTokens = 2048;
+          cost = {
+            input = 0;
+            output = 0;
+            cacheRead = 0;
+            cacheWrite = 0;
+          };
+        }
+      ];
+    };
+  };
+
   # Machine-specific server paths (homebrew uv, ~/Documents/dev checkouts) - macOS only.
   # pi's default "codemode" exposure keeps tool schemas out of the model context;
   # the model reaches them through codemode scripts on demand.
