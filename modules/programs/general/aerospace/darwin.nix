@@ -1,4 +1,19 @@
-{ ... }:
+{ config, pkgs, ... }:
+let
+  aerospace = "${config.services.aerospace.package}/bin/aerospace";
+
+  # AeroSpace has no sticky windows, so it hides OpenWhispr's dictation bubble
+  # along with the workspace it opened on. Move the bubble along instead.
+  followWorkspace = pkgs.writeShellScript "aerospace-follow-workspace" ''
+    ${aerospace} list-windows --monitor all --app-bundle-id com.gizmolabs.openwhispr \
+      --format '%{window-id} %{window-title}' |
+      while read -r id title; do
+        if [ "$title" = "Voice Recorder" ]; then
+          ${aerospace} move-node-to-workspace --window-id "$id" "$AEROSPACE_FOCUSED_WORKSPACE"
+        fi
+      done
+  '';
+in
 {
   services.aerospace = {
     enable = true;
@@ -29,6 +44,29 @@
       ];
 
       key-mapping.preset = "qwerty";
+
+      exec-on-workspace-change = [ "${followWorkspace}" ];
+
+      # OpenWhispr and Packeti windows float instead of tiling.
+      on-window-detected = [
+        {
+          "if".app-id = "com.gizmolabs.openwhispr";
+          run = "layout floating";
+        }
+        # Packaged Packeti.app
+        {
+          "if".app-id = "dev.rs3.packeti";
+          run = "layout floating";
+        }
+        # Started from Gradle or a bot launcher, it's a plain Java process
+        {
+          "if" = {
+            app-id = "com.azul.zulu.java";
+            window-title-regex-substring = "^Packeti";
+          };
+          run = "layout floating";
+        }
+      ];
 
       gaps = {
         inner.horizontal = 8;

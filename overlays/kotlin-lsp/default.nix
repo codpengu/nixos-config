@@ -17,24 +17,24 @@
   wayland,
 }:
 let
-  version = "271.3588.0";
+  version = "271.6135.0";
   platform =
     {
       x86_64-linux = {
         artifact = "kotlin-server-${version}.tar.gz";
-        hash = "sha256-AjLPlZ/1nhOMfOLoZlAYykYiytEIjWOqcn5bT2znNxc=";
+        hash = "sha256-4EB7WL2UYi2tbOuHUssUa5cP2qEu5uqNNNNqGx+f0I0=";
       };
       aarch64-linux = {
         artifact = "kotlin-server-${version}-aarch64.tar.gz";
-        hash = "sha256-oxg1dUkE+2KGqXS7QV7b3pcaGfuBZG/UMWAfV88z/1I=";
+        hash = "sha256-J1dT8WnEbFltCcquRIWAd7YlpX4WTd6lJzRBt/14M1M=";
       };
       x86_64-darwin = {
         artifact = "kotlin-server-${version}.sit";
-        hash = "sha256-dWhecnt7sK3MnRfZqVXRCOS/bmwZpuyDjZcxXaUMuFo=";
+        hash = "sha256-zOeDrA/Flzk8vlC1/JMr5EfOCEFvfhKKuWbVWzv5zF8=";
       };
       aarch64-darwin = {
         artifact = "kotlin-server-${version}-aarch64.sit";
-        hash = "sha256-23LwK0pwk2Ez1m/751QLvtHaN0CrSCLcZoTt0E5RspY=";
+        hash = "sha256-EikjAIhtnHlrf6ha6/nSCtSIF3d/XiNsKH8KO7CSy54=";
       };
     }
     .${stdenv.hostPlatform.system}

@@ -11,7 +11,7 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "1.10.0";
+  version = "1.12.0";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "pi-coding-agent";
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-${finalAttrs.version}.tgz";
-    hash = "sha512-9300XHCA+1ZeRH8QeDhA2JVKhDhRAtyUZ5/goIzDMy0dfmNH+K4/wtLZczrSy10KyULW3c2a6E8XLmHqr6rArg==";
+    hash = "sha512-DI7YaoRnLoudJD1Foj+eN1aqTuXowMkM8Biix+IAstlSNPOMSdcESqQO8/YGLenf/JZOBzt5Cgc4FZs+ZANtXQ==";
   };
 
   sourceRoot = "package";

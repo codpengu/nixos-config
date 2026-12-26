@@ -9,25 +9,25 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "1.0.125";
+  version = "1.0.129";
 
   platformPkg =
     {
       x86_64-linux = {
         package = "copilot-linux-x64";
-        hash = "sha256-F70Wn6LrK0nWTnksaH2NCbKPO/Ry5JzyrOfmRR0SAf4=";
+        hash = "sha256-W6DrzdbGDjUTfxc5ax3X6vnRwAzYbgubmClcLh3fkDo=";
       };
       aarch64-linux = {
         package = "copilot-linux-arm64";
-        hash = "sha256-SxAr0osFZYVxh+nMYQl6RVXb3txoZxFCX+kyftQwGJo=";
+        hash = "sha256-G8gaGS5fcIi4ePlc130myTfK1EnQNPlw2O6KG6NutKQ=";
       };
       x86_64-darwin = {
         package = "copilot-darwin-x64";
-        hash = "sha256-e2qimD6STmnaPPkKGvoOURm9BciuznFFMRbADBhJzTQ=";
+        hash = "sha256-I05RJzn7o2w8E8WaZ0J+D0Hzi8h5oS72o2mlntC3R0g=";
       };
       aarch64-darwin = {
         package = "copilot-darwin-arm64";
-        hash = "sha256-afOKJwWsB3W9jEgxgvRJiftc5MmUxEYPvsPCQ73R4tA=";
+        hash = "sha256-RvrfOPYXkyMZ5DEhligobO9Y1mvpEs5F57x+C+y8exY=";
       };
     }
     .${stdenv.hostPlatform.system}

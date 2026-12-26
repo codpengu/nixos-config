@@ -17,8 +17,8 @@ in
   inherit commandLineArgs;
   useVSCodeRipgrep = isDarwin;
 
-  version = "3.17.16";
-  vscodeVersion = "1.141.2";
+  version = "3.18.13";
+  vscodeVersion = "1.149.1";
   pname = "windsurf";
 
   executableName = if isDarwin then "devin-desktop" else "windsurf";
@@ -29,13 +29,13 @@ in
   src = fetchurl (
     if isDarwin then
       {
-        url = "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/fd34b432f577cc995a45a16b9f07301b287dc589-85bd78dac1e79767c875ecd73340fe2a/Devin-darwin-arm64-3.17.16.zip";
-        sha256 = "sha256-L1Aj6TfbFdrVxaNqpqmrhpCar1MAV3yX3uyU70QjGrI=";
+        url = "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/ff4183aacc5a3ecc18c8e9f9a1e94136878b822a-960dfbb97cdd712c2dc19fc0635548f3/Devin-darwin-arm64-3.18.13.zip";
+        sha256 = "sha256-3GcpwySN+axvn2G7ZxEy6bJEN/GAZ+59pTaN36YKfL4=";
       }
     else
       {
-        url = "https://windsurf-stable.codeiumdata.com/linux-x64/stable/fd34b432f577cc995a45a16b9f07301b287dc589-85bd78dac1e79767c875ecd73340fe2a/Devin-linux-x64-3.17.16.tar.gz";
-        sha256 = "sha256-E7/lJfbe1MV20v/k1fZpU4aBUy7fETzZeOyLxdopxvo=";
+        url = "https://windsurf-stable.codeiumdata.com/linux-x64/stable/ff4183aacc5a3ecc18c8e9f9a1e94136878b822a-960dfbb97cdd712c2dc19fc0635548f3/Devin-linux-x64-3.18.13.tar.gz";
+        sha256 = "sha256-ihWs/Q6S0VY2MmLKwN97NDVPVzYE5TNhKs1n9ZpG7Lk=";
         # sha256 = lib.fakeSha256;
       }
   );
